@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New SiteServer - 教師登入</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Microsoft JhengHei', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e3eef9 0%, #d8e4f1 100%);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 480px;
+            background-color: #fff;
+            border-radius: 6px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        #login-section {
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1A73E8;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #5f6368;
+            margin-bottom: 32px;
+        }
+
+        .sso-card {
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .sso-card:hover {
+            background-color: #f8fafd;
+            border-color: #1a73e8;
+        }
+
+        .sso-icon-box {
+            width: 40px;
+            height: 40px;
+            background-color: #e8f0fe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .sso-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1a73e8;
+        }
+
+        .divider {
+            color: #1a73e8;
+            font-size: 13px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #3c4043;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: #1a73e8;
+            box-shadow: 0 0 0 1px #1a73e8;
+        }
+
+        .extra-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 13px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .extra-links a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+
+        .extra-links a:hover {
+            text-decoration: underline;
+        }
+
+        button.login-btn {
+            width: 100%;
+            padding: 10px 12px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button.login-btn:hover {
+            background-color: #1558b0;
+        }
+
+        #dashboard-section {
+            display: none;
+        }
+
+        .header {
+            background-color: #1a73e8;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header .user-info {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .header .logout-btn {
+            background-color: #d93025;
+            width: auto;
+            padding: 6px 14px;
+            font-size: 13px;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .header .logout-btn:hover {
+            background-color: #c5221f;
+        }
+
+        .content-grid {
+            display: grid;
+            gap: 20px;
+            padding: 24px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #dadce0;
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: #1a73e8;
+            font-size: 16px;
+            border-bottom: 1px solid #e8eaed;
+            padding-bottom: 8px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #f1f3f4;
+            font-size: 13px;
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            flex: 1;
+            min-width: 110px;
+            background-color: #188038;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #137333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="login-section">
+            <div class="logo">
+                <span>New SiteServer</span>
+            </div>
+            <div class="subtitle">新竹市教職員請以單一身分驗證登入</div>
+
+            <div class="sso-card" onclick="alert('開啟 SSO 驗證畫面')">
+                <div class="sso-icon-box">
+                    <span>🛡️</span>
+                </div>
+                <div class="sso-text">新竹市教育雲端帳號</div>
+            </div>
+
+            <div class="divider">
+                非新竹市教職員或無 OpenID 帳號者，請由此登入
+            </div>
+
+            <div class="input-group">
+                <label for="teacher-id">帳號</label>
+                <input type="text" id="teacher-id" placeholder="請輸入您的帳號/員編" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">密碼</label>
+                <input type="password" id="password" placeholder="請輸入密碼" required>
+            </div>
+
+            <div class="extra-links">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="remember-me">
+                    <label for="remember-me" style="font-size: 13px; color: #5f6368;">記住我的帳號</label>
+                </div>
+                <a href="#" onclick="alert('請聯繫系統管理員協助重設密碼')">忘記密碼？</a>
+            </div>
+
+            <button class="login-btn" onclick="login()">登入</button>
+        </div>
+
+        <div id="dashboard-section">
+            <div class="header">
+                <div class="user-info">歡迎回來，陳老師</div>
+                <button class="logout-btn" onclick="logout()">登出</button>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h3>📢 最新校務公告</h3>
+                    <ul>
+                        <li>[教務處] 114學年度第一學期期中考成績登錄說明</li>
+                        <li>[學務處] 10月20日全校教師輔導研習通知</li>
+                        <li>[總務處] 實驗室設備定期保養注意事項</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>📅 今日授課表</h3>
+                    <ul>
+                        <li><strong>08:10 - 09:00</strong> | 國文 (高一仁班)</li>
+                        <li><strong>10:10 - 11:00</strong> | 國文 (高一義班)</li>
+                        <li><strong>13:30 - 15:10</strong> | 閱讀素養 (高二孝班)</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🛠️ 快捷功能</h3>
+                    <div class="quick-actions">
+                        <button class="action-btn" onclick="alert('開啟成績登錄系統')">成績登記</button>
+                        <button class="action-btn" onclick="alert('開啟請假系統')">請假/調課</button>
+                        <button class="action-btn" onclick="alert('開啟學生名冊')">學生名冊</button>
+                        <button class="action-btn" onclick="alert('發布課堂作業')">作業管理</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 頁面載入時，檢查是否有記住的帳號
+        window.onload = function() {
+            const savedId = localStorage.getItem('teacherId');
+            if (savedId) {
+                document.getElementById('teacher-id').value = savedId;
+                document.getElementById('remember-me').checked = true;
+            }
+        };
+
+        function login() {
+            const teacherId = document.getElementById('teacher-id').value;
+            const password = document.getElementById('password').value;
+
+            if (teacherId && password) {
+                // 處理記住帳號功能
+                const rememberMe = document.getElementById('remember-me').checked;
+                if (rememberMe) {
+                    localStorage.setItem('teacherId', teacherId);
+                } else {
+                    localStorage.removeItem('teacherId');
+                }
+
+                // 切換顯示畫面
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('dashboard-section').style.display = 'block';
+            } else {
+                alert('請完整填寫帳號與密碼');
+            }
+        }
+
+        function logout() {
+            document.getElementById('dashboard-section').style.display = 'none';
+            document.getElementById('login-section').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
